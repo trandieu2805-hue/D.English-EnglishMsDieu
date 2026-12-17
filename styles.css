@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: light; }
+body { background: #F0F9FF; color: #1e293b; font-family: 'Be Vietnam Pro', system-ui, sans-serif; margin: 0; }
+.font-display { font-family: 'Lexend', 'Be Vietnam Pro', system-ui, sans-serif; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:focus-visible { outline: 3px solid #0EA5E9; outline-offset: 2px; }
+.flip { perspective: 1000px; }
+.flip-inner { display: block; transform-style: preserve-3d; transition: transform .5s; }
+.flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body, .min-h-screen { background: #fff !important; min-height: 0; }
+  .gutter { padding: 0; }
+  .no-print { display: none !important; }
+  body:has(.modal-back) header, body:has(.modal-back) main > *:not(:has(.modal-back)):not(.modal-back), body:has(.modal-back) main > div > *:not(.modal-back):not(:has(.modal-back)) { display: none !important; }
+  .modal-back { position: static !important; background: none !important; padding: 0 !important; display: block !important; overflow: visible !important; }
+  .modal-box { box-shadow: none !important; max-width: none !important; }
+  .modal-box > div:last-child { padding: 0 !important; }
+  .invoice { font-size: 12px; }
+}
